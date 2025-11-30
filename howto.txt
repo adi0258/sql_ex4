@@ -1,0 +1,32 @@
+If you use Windows, simply extract  the file sqlite-shell-win32-x86-3071600.zip into the folder that contains the database file database.sql
+and double click the executable file  (.exe)
+For other operating systems download the appropriate binaries from http://www.sqlite.org/download.html and extract it to the folder that contains the database.sql file.
+
+
+to import sql database (e.g. in database.sql) file, just type in the shell   
+ .read database.sql
+
+
+
+
+important commands
+.header ON|OFF         Turn display of headers on or off
+.mode MODE             Set mode of query output [csv|column|html|tabs|...]
+.output FILENAME       Send output to FILENAME
+.output stdout         Send output to the screen
+.read FILENAME         Execute SQL command/commands in FILENAME
+.schema                Show the CREATE statements of all tables
+.tables                List names of tables in database
+
+sql commands can be typed and terminated by ;
+see http://www.sqlite.org/sqlite.html
+
+example session
+sqlite> .read database.sql
+sqlite> .mode column
+sqlite> .header ON
+sqlite> .output query2 
+sqlite> select id, fname, lname from customer where fname > 'Larry';
+sqlite> .read  my_queries.sql
+sqlite> .output stdout
+sqlite> .exit
